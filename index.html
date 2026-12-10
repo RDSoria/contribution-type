@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d1117" />
+    <title>Contribution Type</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="masthead">
+        <p class="eyebrow">A little art, one day at a time</p>
+        <h1>Contribution <span>Type</span></h1>
+        <p class="intro">Turn a short phrase into a year of tiny green marks.</p>
+      </header>
+      <section class="composer" aria-labelledby="composer-title">
+        <h2 id="composer-title">Your phrase</h2>
+        <label id="phrase-label" for="phrase">Enter up to 16 characters</label>
+        <span id="phrase-count" class="count" aria-hidden="true">0 / 16</span>
+        <input id="phrase" name="phrase" type="text" maxlength="16" placeholder="HELLO!" autocomplete="off" aria-labelledby="phrase-label" aria-describedby="phrase-help" />
+        <p id="phrase-help" class="help">A–Z, 0–9, spaces and . , ! ? - : ' " are supported. Letters display in uppercase; unsupported symbols leave a blank space.</p>
+      </section>
+      <section class="calendar-area" aria-label="Simulated contribution calendar">
+        <div class="calendar-heading">
+          <h2 id="contribution-heading"><strong id="contribution-count">0</strong> contributions in the last year</h2>
+          <button class="settings-button" type="button" aria-label="Contribution settings">Contribution settings <span class="settings-caret" aria-hidden="true"></span></button>
+        </div>
+        <div class="calendar-panel">
+          <div id="calendar" class="calendar" role="region" aria-label="Synthetic contribution calendar" tabindex="0"></div>
+          <div class="calendar-footer">
+            <a class="learn-link" href="#phrase">Learn how we count contributions</a>
+            <span class="legend" aria-label="Contribution intensity: low to high">
+              <span>Less</span><i class="day-cell" data-level="0"></i><i class="day-cell" data-level="1"></i><i class="day-cell" data-level="2"></i><i class="day-cell" data-level="3"></i><i class="day-cell" data-level="4"></i><span>More</span>
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

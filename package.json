@@ -1,0 +1,21 @@
+{
+  "name": "github-contrib-banner",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "happy-dom": "^21.0.4",
+    "vite": "^8.4.2",
+    "wrangler": "^4.172.1"
+  }
+}
