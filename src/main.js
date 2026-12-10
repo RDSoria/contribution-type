@@ -6,7 +6,30 @@ const phraseHelp = document.querySelector("#phrase-help");
 const phraseCount = document.querySelector("#phrase-count");
 const calendar = document.querySelector("#calendar");
 const contributionCount = document.querySelector("#contribution-count");
+const settingsButton = document.querySelector("#settings-button");
+const settingsMenu = document.querySelector("#settings-menu-list");
+const settingsMenuContainer = document.querySelector(".settings-menu");
 const currentYear = new Date().getFullYear();
+
+function setSettingsMenuOpen(isOpen) {
+  settingsButton.setAttribute("aria-expanded", String(isOpen));
+  settingsMenu.hidden = !isOpen;
+}
+
+settingsButton.addEventListener("click", () => {
+  setSettingsMenuOpen(settingsMenu.hidden);
+});
+
+document.addEventListener("click", (event) => {
+  if (!settingsMenuContainer.contains(event.target)) setSettingsMenuOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !settingsMenu.hidden) {
+    setSettingsMenuOpen(false);
+    settingsButton.focus();
+  }
+});
 
 function renderCalendar() {
   const encoded = encodeText(phraseInput.value);

@@ -25,7 +25,12 @@
       <section class="calendar-area" aria-label="Simulated contribution calendar">
         <div class="calendar-heading">
           <h2 id="contribution-heading"><strong id="contribution-count">0</strong> contributions in the last year</h2>
-          <button class="settings-button" type="button" aria-label="Contribution settings">Contribution settings <span class="settings-caret" aria-hidden="true"></span></button>
+          <div class="settings-menu">
+            <button id="settings-button" class="settings-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="settings-menu-list">Contribution settings <span class="settings-caret" aria-hidden="true"></span></button>
+            <div id="settings-menu-list" class="settings-popover" role="menu" hidden>
+              <a role="menuitem" href="https://github.com/RDSoria/contribution-type" target="_blank" rel="noopener noreferrer">Go to Github repository</a>
+            </div>
+          </div>
         </div>
         <div class="calendar-panel">
           <div id="calendar" class="calendar" role="region" aria-label="Synthetic contribution calendar" tabindex="0"></div>

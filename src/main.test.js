@@ -18,7 +18,12 @@ document.body.innerHTML = `
       <h2 id="contribution-heading"><strong id="contribution-count">0</strong> contributions in the last year</h2>
       <div id="calendar" role="region" aria-label="Synthetic contribution calendar" tabindex="0"></div>
       <a class="learn-link">Learn how we count contributions</a>
-      <button class="settings-button">Contribution settings <span class="settings-caret"></span></button>
+      <div class="settings-menu">
+        <button id="settings-button" class="settings-button" aria-expanded="false" aria-controls="settings-menu-list">Contribution settings <span class="settings-caret"></span></button>
+        <div id="settings-menu-list" class="settings-popover" role="menu" hidden>
+          <a role="menuitem" href="https://github.com/RDSoria/contribution-type" target="_blank" rel="noopener noreferrer">Go to Github repository</a>
+        </div>
+      </div>
       <span class="legend"><span>Less</span><i></i><span>More</span></span>
     </section>
   </main>
@@ -101,11 +106,25 @@ test("provides an accessible name and keyboard-focusable calendar region", () =>
 });
 
 test("shows the requested GitHub-style labels without extra estimate copy", () => {
-  assert.equal(document.querySelector(".settings-button").textContent.trim(), "Contribution settings");
+  assert.equal(document.querySelector("#settings-button").textContent.trim(), "Contribution settings");
   assert.ok(document.querySelector(".settings-caret"));
   assert.equal(document.querySelector(".learn-link").textContent, "Learn how we count contributions");
   assert.equal(document.querySelector(".legend").lastElementChild.textContent, "More");
   assert.equal(document.querySelector("#calendar-title"), null);
   assert.equal(document.querySelector(".calendar-disclaimer"), null);
   assert.equal(document.querySelector("#synthetic-note"), null);
+});
+
+test("opens the contribution settings menu with a link to the project repository", () => {
+  const button = document.querySelector("#settings-button");
+  const menu = document.querySelector("#settings-menu-list");
+  button.click();
+  assert.equal(menu.hidden, false);
+  assert.equal(button.getAttribute("aria-expanded"), "true");
+
+  const repositoryLink = menu.querySelector("[role='menuitem']");
+  assert.equal(repositoryLink.href, "https://github.com/RDSoria/contribution-type");
+  assert.equal(repositoryLink.textContent, "Go to Github repository");
+  assert.equal(repositoryLink.target, "_blank");
+  assert.match(repositoryLink.rel, /noopener/);
 });
