@@ -64,6 +64,29 @@ The application MUST generate its grid locally from the text and MUST NOT access
 - **WHEN** the user enters a phrase and views the grid
 - **THEN** the result is generated without a GitHub account, GitHub API request, or contribution-history data
 
+### Requirement: Export and share the generated art
+The application MUST let the user export the current contribution art as an image and share it on X with the generated PNG when the browser supports file sharing or, as a fallback, with a downloaded PNG and a link that restores the phrase, without requesting GitHub or X data before the user initiates sharing.
+
+#### Scenario: Download an image
+- **WHEN** the user chooses Download image for a phrase that fits the calendar
+- **THEN** the application saves a PNG image containing the current phrase, contribution total, synthetic calendar, and a disclosure that it is not real GitHub data
+
+#### Scenario: Share the image with the native share sheet
+- **WHEN** the user chooses Share on X and the browser supports sharing PNG files
+- **THEN** the application opens the native share sheet with the generated PNG and a message containing the phrase and a link to the current page
+
+#### Scenario: Fall back when file sharing is unavailable
+- **WHEN** the user chooses Share on X and the browser does not support sharing PNG files
+- **THEN** the application downloads the PNG and opens the X post composer with a message containing the phrase and a link to the current page so the image can be attached manually
+
+#### Scenario: Restore a shared phrase
+- **WHEN** the page is opened with a supported phrase in the `text` query parameter
+- **THEN** the input and contribution calendar display that phrase
+
+#### Scenario: Avoid sharing invalid art
+- **WHEN** the phrase is empty, unsupported, or too wide to fit
+- **THEN** the export and share actions are disabled
+
 ### Requirement: Support local use and Cloudflare deployment
 The application MUST be runnable locally for development and provide a deployment path using Cloudflare Wrangler.
 

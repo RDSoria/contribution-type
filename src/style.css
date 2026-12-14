@@ -269,6 +269,55 @@ h1 span { color: #7bdc96; }
 .legend { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
 .legend .day-cell { width: 8px; height: 8px; border-radius: 2px; }
 
+.share-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.share-status {
+  flex: 1 1 auto;
+  min-height: 1.4em;
+  margin: 0;
+  color: #70d58c;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  background: #21262d;
+  color: #e6edf3;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.action-button svg { width: 14px; height: 14px; flex: 0 0 auto; fill: currentColor; }
+.action-button:hover:not(:disabled) { border-color: #8b949e; background: #30363d; }
+.action-button:focus-visible { outline: 2px solid #39d353; outline-offset: 2px; }
+.action-button-x {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+  font-weight: 700;
+}
+.action-button-x svg { width: 16px; height: 16px; fill: #000; }
+.action-button-x:hover:not(:disabled) { border-color: #d7d7d7; background: #e6e6e6; color: #000; }
+.action-button:disabled,
+.action-button.is-disabled { opacity: .45; cursor: not-allowed; pointer-events: none; }
+
 @media (max-width: 640px) {
   :root { --cell-size: 6px; --cell-gap: 2px; --weekday-width: 24px; }
   .app-shell { width: min(100% - 28px, 560px); padding-top: 24px; }
@@ -282,6 +331,10 @@ h1 span { color: #7bdc96; }
   .month-row { height: 16px; font-size: 9px; }
   .weekday-labels { font-size: 8px; }
   .calendar-footer { align-items: flex-start; flex-direction: column; }
+  .share-actions { flex-wrap: wrap; }
+  .share-status { flex-basis: 100%; min-height: 0; }
+  .share-status:empty { display: none; }
+  .action-button { flex: 1 1 auto; }
 }
 
 @media (max-width: 360px) {

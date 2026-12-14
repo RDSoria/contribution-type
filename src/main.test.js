@@ -25,10 +25,16 @@ document.body.innerHTML = `
         </div>
       </div>
       <span class="legend"><span>Less</span><i></i><span>More</span></span>
+      <div class="share-actions">
+        <p id="share-status" role="status" aria-live="polite"></p>
+        <button id="download-image" type="button">Download image</button>
+        <a id="share-x" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">Share on X</a>
+      </div>
     </section>
   </main>
 `;
 globalThis.document = document;
+globalThis.window = window;
 await import("./main.js");
 
 test("updates the calendar when text changes and clears stale marks", () => {
@@ -113,6 +119,49 @@ test("shows the requested GitHub-style labels without extra estimate copy", () =
   assert.equal(document.querySelector("#calendar-title"), null);
   assert.equal(document.querySelector(".calendar-disclaimer"), null);
   assert.equal(document.querySelector("#synthetic-note"), null);
+});
+
+test("enables export and share only for a phrase that fits", () => {
+  const phrase = document.querySelector("#phrase");
+  const downloadButton = document.querySelector("#download-image");
+  const shareXButton = document.querySelector("#share-x");
+
+  phrase.value = "HAPPY NEW YEAR";
+  phrase.dispatchEvent(new window.Event("input", { bubbles: true }));
+  assert.equal(downloadButton.disabled, false);
+  assert.equal(shareXButton.getAttribute("aria-disabled"), null);
+  assert.match(shareXButton.href, /^https:\/\/x\.com\/intent\/post\?/);
+
+  phrase.value = "ABCDEFGHIJKLMNOP";
+  phrase.dispatchEvent(new window.Event("input", { bubbles: true }));
+  assert.equal(downloadButton.disabled, true);
+  assert.equal(shareXButton.getAttribute("aria-disabled"), "true");
+  assert.equal(shareXButton.hasAttribute("href"), false);
+  assert.ok(shareXButton.classList.contains("is-disabled"));
+
+  phrase.value = "";
+  phrase.dispatchEvent(new window.Event("input", { bubbles: true }));
+  assert.equal(downloadButton.disabled, true);
+  assert.equal(shareXButton.getAttribute("aria-disabled"), "true");
+
+  phrase.value = "A";
+  phrase.dispatchEvent(new window.Event("input", { bubbles: true }));
+  assert.equal(downloadButton.disabled, false);
+  assert.equal(shareXButton.getAttribute("aria-disabled"), null);
+  assert.match(shareXButton.href, /^https:\/\/x\.com\/intent\/post\?/);
+});
+
+test("links to an X post with the current phrase and a URL that restores it", () => {
+  const phrase = document.querySelector("#phrase");
+  const shareXButton = document.querySelector("#share-x");
+  phrase.value = "HELLO!";
+  phrase.dispatchEvent(new window.Event("input", { bubbles: true }));
+
+  const xUrl = new URL(shareXButton.href);
+  assert.equal(`${xUrl.origin}${xUrl.pathname}`, "https://x.com/intent/post");
+  assert.match(xUrl.searchParams.get("text"), /HELLO!/);
+  const sharedPageUrl = new URL(xUrl.searchParams.get("url"));
+  assert.equal(sharedPageUrl.searchParams.get("text"), "HELLO!");
 });
 
 test("opens the contribution settings menu with a link to the project repository", () => {
